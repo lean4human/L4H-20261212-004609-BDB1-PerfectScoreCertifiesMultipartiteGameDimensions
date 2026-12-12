@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,d\\ge 2$ be integers and write $\\mathbb Z_d=\\mathbb Z/d\\mathbb Z$.",
+      "id": "parameters",
+      "lean_fragment": "  exact ∀ (n d : ℕ) (hn : 2 ≤ n) (hd : 2 ≤ d),\n    letI : NeZero d := NeZero.of_pos (lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) hd)\n    let first : Fin n := ⟨0, lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) hn⟩\n    ∀ (a q : Fin n → ℕ),\n      (∀ k, 0 < a k) →\n      (∀ k, 0 < q k ∧ q k ≤ d) →\n      let InputBasis := (k : Fin n) → Fin (a k)\n      let OutputBasis := (k : Fin n) → Fin (q k)\n      let Label := Fin n → ZMod d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each party $k$, let $H_k$ be the finite-dimensional space of its share of the source state, of arbitrary positive dimension $a_k$. Let $Q_k$ be the space sent to the receiver, of dimension $q_k$ with $1\\le q_k\\le d$.",
+      "id": "local-spaces",
+      "lean_fragment": "    ∀ (a q : Fin n → ℕ),\n      (∀ k, 0 < a k) →\n      (∀ k, 0 < q k ∧ q k ≤ d) →\n      let InputBasis := (k : Fin n) → Fin (a k)\n      let OutputBasis := (k : Fin n) → Fin (q k)\n      let Label := Fin n → ZMod d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parties share an arbitrary positive semidefinite state $\\rho$ of trace one on $\\bigotimes_{k=1}^n H_k$.",
+      "id": "shared-state",
+      "lean_fragment": "      ∀ (ρ : Matrix InputBasis InputBasis ℂ)\n        (M : Label → Matrix OutputBasis OutputBasis ℂ)\n        (krausCount : Fin n → ZMod d → ZMod d → ℕ)\n        (K : (k : Fin n) → (u v : ZMod d) →\n          Fin (krausCount k u v) → Matrix (Fin (q k)) (Fin (a k)) ℂ),\n        ρ.PosSemidef →\n        Matrix.trace ρ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The strings $x,y\\in(\\mathbb Z_d)^n$ are independent and uniform. Party $k$ receives only $(x_k,y_k)$ and applies an arbitrary completely positive trace-preserving map $\\mathcal T^{(k)}_{x_k,y_k}$ from operators on $H_k$ to operators on $Q_k$. The parties have no other communication.",
+      "id": "local-inputs-and-channels",
+      "lean_fragment": "        (krausCount : Fin n → ZMod d → ZMod d → ℕ)\n        (K : (k : Fin n) → (u v : ZMod d) →\n          Fin (krausCount k u v) → Matrix (Fin (q k)) (Fin (a k)) ℂ),\n        ρ.PosSemidef →\n        Matrix.trace ρ = 1 →\n        (∀ b, (M b).PosSemidef) →\n        (∑ b, M b) = 1 →\n        (∀ k u v, (∑ j, (K k u v j).conjTranspose * K k u v j) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The receiver applies an arbitrary joint POVM $(M_b)_{b\\in(\\mathbb Z_d)^n}$ on $\\bigotimes_{k=1}^n Q_k$ with $M_b\\succeq 0$ and $\\sum_b M_b=I$.",
+      "id": "joint-measurement",
+      "lean_fragment": "        (∀ b, (M b).PosSemidef) →\n        (∑ b, M b) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The receiver wins by outputting the string $C(x,y)$ specified by the following identities in $\\mathbb Z_d$.\n\n$$C_1(x,y)=\\sum_{i=1}^{n}x_i,\\qquad C_k(x,y)=y_k-y_1\\quad (2\\le k\\le n).$$",
+      "id": "winning-label",
+      "lean_fragment": "        let winningOutcome : Label → Label → Label := fun x y k =>\n          if k = first then ∑ i, x i else y k - y first",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The encoded state and the average winning probability are\n\n$$\\sigma_{x,y}=\\left(\\bigotimes_{k=1}^n\\mathcal T^{(k)}_{x_k,y_k}\\right)(\\rho),\n\\qquad\n\\mathcal A_{n,d}=\\frac{1}{d^{2n}}\\sum_{x,y\\in(\\mathbb Z_d)^n}\n  \\operatorname{tr}\\!\\left(\\sigma_{x,y}M_{C(x,y)}\\right).$$",
+      "id": "encoded-state-and-score",
+      "lean_fragment": "        let encodedState : Label → Label → Matrix OutputBasis OutputBasis ℂ := fun x y =>\n          ∑ t : ((k : Fin n) → Fin (krausCount k (x k) (y k))),\n            let jointK : Matrix OutputBasis InputBasis ℂ := fun i j =>\n              ∏ k, K k (x k) (y k) (t k) (i k) (j k)\n            jointK * ρ * jointK.conjTranspose\n        let score : ℝ := ((d : ℝ) ^ (2 * n))⁻¹ *\n          ∑ x : Label, ∑ y : Label,\n            (Matrix.trace (encodedState x y * M (winningOutcome x y))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every choice of parameters, spaces, shared state, local channels and joint POVM above, does $\\mathcal A_{n,d}=1$ force both of the following dimension bounds?\n\n$$\n\\dim\\!\\left(\\bigotimes_{k=1}^n H_k\\right)=\\prod_{k=1}^n a_k\\ge d^n,\n\\qquad\n\\dim\\!\\left(\\bigotimes_{k=1}^n Q_k\\right)=\\prod_{k=1}^n q_k\\ge d^n\\;?\n$$",
+      "id": "perfect-score-implies-both-bounds",
+      "lean_fragment": "        score = 1 → d ^ n ≤ (∏ k, a k) ∧ d ^ n ≤ (∏ k, q k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-23d89aadc9576b5a2614f99bf4625eb009e6b64d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses finite Kraus representations for the local channels, distinguishes the source space from the transmitted space, and asks whether perfect play requires both dimensions to be at least the local dimension limit raised to the number of parties.",
+      "credit": "Armin Tavakoli, Alastair A. Abbott, Marc-Olivier Renou, Nicolas Gisin, and Nicolas Brunner posed the perfect-score question in the third item of the conclusion of their first arXiv version. They gave a generalized Greenberger–Horne–Zeilinger strategy attaining a perfect score at the proposed dimensions and a state discrimination bound in Appendix A.",
+      "motivation": "The multipartite game uses independently chosen local inputs and one joint measurement. A perfect score gives a concrete test of how much space the shared state and the receiver's measurement require when each sender is subject to a local transmission dimension cap.",
+      "statement": "The receiver wins by outputting the string $C(x,y)$ specified by the following identities in $\\mathbb Z_d$.\n\n$$C_1(x,y)=\\sum_{i=1}^{n}x_i,\\qquad C_k(x,y)=y_k-y_1\\quad (2\\le k\\le n).$$\n\nThe encoded state and the average winning probability are\n\n$$\\sigma_{x,y}=\\left(\\bigotimes_{k=1}^n\\mathcal T^{(k)}_{x_k,y_k}\\right)(\\rho),\n\\qquad\n\\mathcal A_{n,d}=\\frac{1}{d^{2n}}\\sum_{x,y\\in(\\mathbb Z_d)^n}\n  \\operatorname{tr}\\!\\left(\\sigma_{x,y}M_{C(x,y)}\\right).$$\n\nFor every choice of parameters, spaces, shared state, local channels and joint POVM above, does $\\mathcal A_{n,d}=1$ force both of the following dimension bounds?\n\n$$\n\\dim\\!\\left(\\bigotimes_{k=1}^n H_k\\right)=\\prod_{k=1}^n a_k\\ge d^n,\n\\qquad\n\\dim\\!\\left(\\bigotimes_{k=1}^n Q_k\\right)=\\prod_{k=1}^n q_k\\ge d^n\\;?\n$$",
+      "title": "Does a perfect score certify the dimensions of the state and measurement in the multipartite game?"
+    },
+    "zh": {
+      "contribution": "形式化陈述使用有限克劳斯表示刻画局部量子信道，区分共享态空间与传输空间，并询问满分是否迫使两个空间的维数都至少达到局部维数上限的参与方数次幂。",
+      "credit": "Armin Tavakoli、Alastair A. Abbott、Marc-Olivier Renou、Nicolas Gisin 与 Nicolas Brunner 在 arXiv 预印本第一版的结论第三问提出了满分情形。他们给出了在所述维数达到满分的广义格林伯格–霍恩–蔡林格策略，以及可用于测量一侧的状态辨别界。",
+      "motivation": "这个多方游戏采用独立选择的局部输入和一次联合测量。在各方的传输维数受限时，满分提出了一个具体问题，即共享态和接收者的测量分别需要多大的空间。",
+      "statement": "接收者输出由下式确定的串 $C(x,y)$ 即获胜，等式均在 $\\mathbb Z_d$ 中计算。\n\n$$C_1(x,y)=\\sum_{i=1}^{n}x_i,\\qquad C_k(x,y)=y_k-y_1\\quad (2\\le k\\le n).$$\n\n编码后的态与平均获胜概率分别为\n\n$$\\sigma_{x,y}=\\left(\\bigotimes_{k=1}^n\\mathcal T^{(k)}_{x_k,y_k}\\right)(\\rho),\n\\qquad\n\\mathcal A_{n,d}=\\frac{1}{d^{2n}}\\sum_{x,y\\in(\\mathbb Z_d)^n}\n  \\operatorname{tr}\\!\\left(\\sigma_{x,y}M_{C(x,y)}\\right).$$\n\n对上述参数、空间、共享态、局部信道和联合测量的任意选择，满分 $\\mathcal A_{n,d}=1$ 是否迫使以下两个维数下界同时成立？\n\n$$\n\\dim\\!\\left(\\bigotimes_{k=1}^n H_k\\right)=\\prod_{k=1}^n a_k\\ge d^n,\n\\qquad\n\\dim\\!\\left(\\bigotimes_{k=1}^n Q_k\\right)=\\prod_{k=1}^n q_k\\ge d^n\\;?\n$$",
+      "title": "多方游戏的满分能否见证共享态和联合测量的维数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004609-BDB1-PerfectScoreCertifiesMultipartiteGameDimensions",
+  "review_scope": {
+    "boundary_cases": "Two parties and two symbols are included. One-dimensional local spaces are allowed by the hypotheses. The transmission cap is inclusive and composite alphabet sizes are permitted.",
+    "correspondence": {
+      "conclusion": "When the uniform average winning probability is one, the product of source dimensions and the product of transmitted dimensions must each be at least the alphabet size raised to the number of parties.",
+      "correspondence": "Dependent product indices give bases of both tensor products. Finite Kraus conjugation implements the local channels, and the real part of the trace equals the Born probability for the encoded state and a positive measurement effect.",
+      "definitions": "Figure One and the first three scenario equations give the shared state, local channels, joint measurement, modular winning label and score. The note in Appendix B specifies the cap on local output dimensions and allows different input spaces.",
+      "hypotheses": "There are at least two parties and two symbols. Every local input space has positive finite dimension. Each local output space has positive dimension at most the alphabet size. The state, local trace-preserving channels, and joint measurement are arbitrary within those constraints.",
+      "reviewer": "site-review-7cjmaYhSpGr9nD0AwXJzwABIY6j6_XXU2bJYpIUHd68",
+      "scope": "The frozen target takes the explicit perfect-score case of conclusion item three as one proposition. It retains both necessary bounds and the full strategy quantifier. The construction and partial tightness questions have separate locations in the source.",
+      "source_statement": "The parenthetical question in conclusion item three on PDF page four asks whether a perfect score requires dimension at least the alphabet size raised to the number of parties for both the state and the measurement."
+    },
+    "dependencies": "The Lean target imports Mathlib and declares the strategies and score directly. Finite-dimensional density operators, Kraus representations, tensor product dimensions, and the Born trace give the correspondence to the original scenario.",
+    "domains": "Natural numbers describe the parameters and dimensions. Residue classes give the symbols, complex matrices give the operators, and real numbers give the probabilities.",
+    "nonvacuity": "The fifth through seventh equations give a perfect strategy when every source and transmitted space has dimension equal to the alphabet size. This includes the two-qubit Bell measurement example.",
+    "preparer": "site-publication-23d89aadc9576b5a2614f99bf4625eb009e6b64d",
+    "reviewer": "site-review-7cjmaYhSpGr9nD0AwXJzwABIY6j6_XXU2bJYpIUHd68",
+    "source_sha256": "fd4688e65170d9cc7710e7857537ce3be8787fcc793fe96ddb066b7cee6156b1",
+    "target_digest": "cd00c274449bf3863f21eb3e3a4e710adb0147b981f354d9061db8fa0c7a14a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Armin Tavakoli",
+      "Alastair A. Abbott",
+      "Marc-Olivier Renou",
+      "Nicolas Gisin",
+      "Nicolas Brunner"
+    ],
+    "locator": "Fourth PDF page, the perfect-score question in the third item of the Conclusion.",
+    "path": "README.md",
+    "prior_credit": "The five authors formulated the game and its dimension-witness question. Their generalized Greenberger–Horne–Zeilinger construction attains a perfect score at the proposed dimensions. Their state discrimination bound in Appendix A gives the measurement dimension bound by selecting one input pair for every winning output.",
+    "revision": "23d89aadc9576b5a2614f99bf4625eb009e6b64d",
+    "sha256": "fd4688e65170d9cc7710e7857537ce3be8787fcc793fe96ddb066b7cee6156b1"
+  },
+  "source_digest": "fd4688e65170d9cc7710e7857537ce3be8787fcc793fe96ddb066b7cee6156b1",
+  "sources": {
+    "README.md": {
+      "sha256": "fd4688e65170d9cc7710e7857537ce3be8787fcc793fe96ddb066b7cee6156b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n d : ℕ) (hn : 2 ≤ n) (hd : 2 ≤ d),\n    letI : NeZero d := NeZero.of_pos (lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) hd)\n    let first : Fin n := ⟨0, lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) hn⟩\n    ∀ (a q : Fin n → ℕ),\n      (∀ k, 0 < a k) →\n      (∀ k, 0 < q k ∧ q k ≤ d) →\n      let InputBasis := (k : Fin n) → Fin (a k)\n      let OutputBasis := (k : Fin n) → Fin (q k)\n      let Label := Fin n → ZMod d\n      ∀ (ρ : Matrix InputBasis InputBasis ℂ)\n        (M : Label → Matrix OutputBasis OutputBasis ℂ)\n        (krausCount : Fin n → ZMod d → ZMod d → ℕ)\n        (K : (k : Fin n) → (u v : ZMod d) →\n          Fin (krausCount k u v) → Matrix (Fin (q k)) (Fin (a k)) ℂ),\n        ρ.PosSemidef →\n        Matrix.trace ρ = 1 →\n        (∀ b, (M b).PosSemidef) →\n        (∑ b, M b) = 1 →\n        (∀ k u v, (∑ j, (K k u v j).conjTranspose * K k u v j) = 1) →\n        let winningOutcome : Label → Label → Label := fun x y k =>\n          if k = first then ∑ i, x i else y k - y first\n        let encodedState : Label → Label → Matrix OutputBasis OutputBasis ℂ := fun x y =>\n          ∑ t : ((k : Fin n) → Fin (krausCount k (x k) (y k))),\n            let jointK : Matrix OutputBasis InputBasis ℂ := fun i j =>\n              ∏ k, K k (x k) (y k) (t k) (i k) (j k)\n            jointK * ρ * jointK.conjTranspose\n        let score : ℝ := ((d : ℝ) ^ (2 * n))⁻¹ *\n          ∑ x : Label, ∑ y : Label,\n            (Matrix.trace (encodedState x y * M (winningOutcome x y))).re\n        score = 1 → d ^ n ≤ (∏ k, a k) ∧ d ^ n ≤ (∏ k, q k)\n",
+    "state": "preparing",
+    "target_digest": "cd00c274449bf3863f21eb3e3a4e710adb0147b981f354d9061db8fa0c7a14a8"
+  },
+  "target_id": "proposition"
+}

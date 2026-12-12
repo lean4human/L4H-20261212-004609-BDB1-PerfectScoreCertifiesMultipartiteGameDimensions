@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two parties and two symbols are included, and a composite modulus is permitted.",
+      "clause": "parameters",
+      "conclusion": "The parameter restrictions fix the finite game in which the two dimension requirements are stated.",
+      "definitions": "The residue class ring implements arithmetic on the symbols identified with integers modulo the alphabet size.",
+      "dependencies": "The target uses Mathlib finite types, natural numbers, and residue classes to index this game.",
+      "hypotheses": "The positive modulus supplies the residue class domain. The lower bound on the party count supplies the first party.",
+      "nonvacuity": "The fifth through seventh equations give a perfect strategy for every allowed parameter pair.",
+      "quantifiers": "The parameters range over all natural party counts and alphabet sizes of at least two.",
+      "scope_and_credit": "The scenario on PDF page two uses a multipartite game and a common alphabet. The stated minima express the nontrivial regime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional local space is admitted, source dimensions can exceed the alphabet size, and each output can meet the cap.",
+      "clause": "local-spaces",
+      "conclusion": "The source and measurement dimension bounds concern the separate input and output tensor product spaces.",
+      "definitions": "Dependent products of local basis indices give the bases of the two tensor products. Their cardinalities are the products of the corresponding dimensions.",
+      "dependencies": "A choice of orthonormal bases identifies the finite-dimensional Hilbert spaces with these coordinate models.",
+      "hypotheses": "Every source dimension is arbitrary and positive. Each transmitted dimension is positive and bounded by the common alphabet size.",
+      "nonvacuity": "Taking every local dimension equal to the alphabet size gives the spaces used by the paper's perfect strategy.",
+      "quantifiers": "The source and output dimension families range over all assignments to the individual parties.",
+      "scope_and_credit": "Figure One distinguishes shared and sent systems. The note after the second displayed equation of Appendix B states the output-only cap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Density operators exist on positive-dimensional products, including products containing a one-dimensional subsystem.",
+      "clause": "shared-state",
+      "conclusion": "The source-side conclusion bounds the dimension of the joint input Hilbert space of the strategy.",
+      "definitions": "Positive semidefiniteness and trace one specify a density operator on the tensor product of the input systems.",
+      "dependencies": "Mathlib's matrix positivity predicate and matrix trace give the two density operator conditions.",
+      "hypotheses": "The model permits mixed and entangled states, distributed in subsystems from a shared source.",
+      "nonvacuity": "The generalized Greenberger–Horne–Zeilinger state in the fifth equation is a valid source for the perfect strategy.",
+      "quantifiers": "The shared state ranges over all complex matrices on the joint source basis satisfying the density conditions.",
+      "scope_and_credit": "The original scenario gives the source arbitrary dimension and distributes its parts among the senders in Figure One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rectangular Kraus operators allow unequal dimensions. An empty family fails trace preservation on a positive-dimensional source.",
+      "clause": "local-inputs-and-channels",
+      "conclusion": "The product of the selected local channels gives the state that the receiver measures in the first scenario equation.",
+      "definitions": "Each Kraus matrix maps source coordinates to output coordinates. The sum of its adjoint products gives the local input identity.",
+      "dependencies": "Finite-dimensional completely positive maps admit finite Kraus representations, and the target imposes the matrix identity for trace preservation.",
+      "hypotheses": "Kraus conjugation gives complete positivity. The adjoint product sum gives trace preservation. Each local map depends only on its own party's input pair.",
+      "nonvacuity": "Each clock and shift unitary in the sixth equation gives a one-operator channel at equal source and output dimensions.",
+      "quantifiers": "The channel family is arbitrary at every party and for every ordered pair of its local input symbols.",
+      "scope_and_credit": "The scenario and Appendix B specify arbitrary local completely positive trace-preserving maps, with communication limited to the transmitted systems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypotheses allow zero effects and include joint projective measurements as a special case.",
+      "clause": "joint-measurement",
+      "conclusion": "The effect for the winning label determines the success probability of the relevant input pair.",
+      "definitions": "A positive semidefinite effect for each label and the identity sum define a positive operator-valued measure.",
+      "dependencies": "Mathlib matrix positivity, finite summation, and the matrix identity express the measurement conditions.",
+      "hypotheses": "The effects act on the joint transmitted space. The target requires their individual positivity and their total sum to be identity.",
+      "nonvacuity": "The generalized Greenberger–Horne–Zeilinger basis in the seventh equation supplies a measurement for the perfect strategy.",
+      "quantifiers": "The target quantifies an arbitrary family of effects indexed by every possible output string.",
+      "scope_and_credit": "The first scenario equation uses an arbitrary joint measurement on the sent systems, with an effect for each possible string.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two parties there is a single difference coordinate. Modular subtraction applies to all allowed alphabet sizes.",
+      "clause": "winning-label",
+      "conclusion": "The winning label selects the measurement effect counted as success for each input pair.",
+      "definitions": "Lean's initial finite index denotes party one. Its winning symbol sums every first-input symbol. The other winning symbols subtract the first party's second input.",
+      "dependencies": "The definition uses finite summation, equality of finite indices, and subtraction in the residue class ring.",
+      "hypotheses": "The winning rule uses the two input strings, with sums and differences taken in the residue class ring.",
+      "nonvacuity": "Every label can be attained by assigning its first symbol to the first party's first input and its remaining symbols to the corresponding second inputs with first value zero.",
+      "quantifiers": "For every pair of full input strings and every output coordinate, the target specifies a unique winning symbol.",
+      "scope_and_credit": "The direction of subtraction and the special first coordinate are those of the second scenario equation on PDF page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive alphabet size gives a nonzero denominator, including at the smallest allowed parameters.",
+      "clause": "encoded-state-and-score",
+      "conclusion": "The uniform average divides by the alphabet size raised to twice the number of parties, which is the count of input pairs.",
+      "definitions": "The products of Kraus matrix entries form tensor product Kraus operators. Summing their conjugations implements the tensor product of the channels.",
+      "dependencies": "Taking the real part preserves the Born probability because the trace of the product of a density operator and an effect is real.",
+      "hypotheses": "The state and trace-preserving maps make each encoded matrix a density operator. Pairing it with a positive effect gives a real probability.",
+      "nonvacuity": "The fifth through seventh equations yield a score of one for this same average, including the two-qubit case.",
+      "quantifiers": "The encoded state is computed for every pair of full input strings. The score averages over all ordered pairs of these strings.",
+      "scope_and_credit": "The first and third scenario equations supply the Born trace and uniform averaging. The encoded state names the tensor channel expression in the first equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bounds allow equality. The local cap also bounds the transmitted dimension product above by the same value.",
+      "clause": "perfect-score-implies-both-bounds",
+      "conclusion": "Both products are bounded below by the alphabet size to the number of parties. The conjunction retains both bounds in the necessary direction.",
+      "definitions": "The two finite products count the input and output tensor product basis sizes, respectively.",
+      "dependencies": "The proposition compares dimensions directly. Appendix A provides a discrimination bound applicable to the output side.",
+      "hypotheses": "Perfect play is exact equality of the real uniform average success probability to one.",
+      "nonvacuity": "The generalized Greenberger–Horne–Zeilinger construction witnesses a true antecedent for each allowed parameter pair.",
+      "quantifiers": "The implication quantifies every allowed choice of dimensions, shared state, local channels, and joint measurement.",
+      "scope_and_credit": "The five authors posed both necessary bounds together in the parenthetical question of conclusion item three. Their earlier construction establishes attainment at equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d6cea19303349a12793e4a0471701c349b8245e5e942ae92db1e7d011011960",
+  "repository": "lean4human/L4H-20261212-004609-BDB1-PerfectScoreCertifiesMultipartiteGameDimensions",
+  "reviewer_operation": "site-review-7cjmaYhSpGr9nD0AwXJzwABIY6j6_XXU2bJYpIUHd68",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The explicit perfect-score subquestion in conclusion item three on the fourth PDF page supplies the whole proposition. The eight anchored clauses cover the parameters, both spaces, the shared state, the local inputs and channels, the joint measurement, the unique winning string, the encoded state and averaged score, and both required lower bounds. The first three scenario equations and the output-only dimension assumption in Appendix B supply the definitions. The fifth through seventh equations witness a nonvacuous perfect score and the asserted dimensions at equality. The implication retains both necessary bounds for every admissible strategy.",
+  "source_digest": "fd4688e65170d9cc7710e7857537ce3be8787fcc793fe96ddb066b7cee6156b1",
+  "target_id": "proposition"
+}

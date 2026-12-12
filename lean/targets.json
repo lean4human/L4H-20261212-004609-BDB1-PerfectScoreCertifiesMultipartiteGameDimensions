@@ -24,6 +24,30 @@
           "value": "这一蕴涵将观测到的满分与两个空间的大小相联系，即局部传输维数受限时的共享态空间和接收者的联合测量空间。"
         }
       },
+      "review": {
+        "boundary_cases": "Two parties and two symbols are included. One-dimensional local spaces are allowed by the hypotheses. The transmission cap is inclusive and composite alphabet sizes are permitted.",
+        "correspondence": {
+          "conclusion": "When the uniform average winning probability is one, the product of source dimensions and the product of transmitted dimensions must each be at least the alphabet size raised to the number of parties.",
+          "correspondence": "Dependent product indices give bases of both tensor products. Finite Kraus conjugation implements the local channels, and the real part of the trace equals the Born probability for the encoded state and a positive measurement effect.",
+          "definitions": "Figure One and the first three scenario equations give the shared state, local channels, joint measurement, modular winning label and score. The note in Appendix B specifies the cap on local output dimensions and allows different input spaces.",
+          "hypotheses": "There are at least two parties and two symbols. Every local input space has positive finite dimension. Each local output space has positive dimension at most the alphabet size. The state, local trace-preserving channels, and joint measurement are arbitrary within those constraints.",
+          "reviewer": "site-review-7cjmaYhSpGr9nD0AwXJzwABIY6j6_XXU2bJYpIUHd68",
+          "scope": "The frozen target takes the explicit perfect-score case of conclusion item three as one proposition. It retains both necessary bounds and the full strategy quantifier. The construction and partial tightness questions have separate locations in the source.",
+          "source_statement": "The parenthetical question in conclusion item three on PDF page four asks whether a perfect score requires dimension at least the alphabet size raised to the number of parties for both the state and the measurement."
+        },
+        "dependencies": "The Lean target imports Mathlib and declares the strategies and score directly. Finite-dimensional density operators, Kraus representations, tensor product dimensions, and the Born trace give the correspondence to the original scenario.",
+        "domains": "Natural numbers describe the parameters and dimensions. Residue classes give the symbols, complex matrices give the operators, and real numbers give the probabilities.",
+        "evidence": {
+          "audit_sha256": "577705dfec955d850bed2205bd49b0abad1f62978ec7276fae1094abc9f58dd2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d6cea19303349a12793e4a0471701c349b8245e5e942ae92db1e7d011011960"
+        },
+        "nonvacuity": "The fifth through seventh equations give a perfect strategy when every source and transmitted space has dimension equal to the alphabet size. This includes the two-qubit Bell measurement example.",
+        "preparer": "site-publication-23d89aadc9576b5a2614f99bf4625eb009e6b64d",
+        "reviewer": "site-review-7cjmaYhSpGr9nD0AwXJzwABIY6j6_XXU2bJYpIUHd68",
+        "source_sha256": "fd4688e65170d9cc7710e7857537ce3be8787fcc793fe96ddb066b7cee6156b1",
+        "target_digest": "cd00c274449bf3863f21eb3e3a4e710adb0147b981f354d9061db8fa0c7a14a8"
+      },
       "source": {
         "authors": [
           "Armin Tavakoli",
@@ -38,7 +62,7 @@
         "revision": "23d89aadc9576b5a2614f99bf4625eb009e6b64d",
         "sha256": "fd4688e65170d9cc7710e7857537ce3be8787fcc793fe96ddb066b7cee6156b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cd00c274449bf3863f21eb3e3a4e710adb0147b981f354d9061db8fa0c7a14a8"
     }
   }
