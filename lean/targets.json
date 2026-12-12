@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004609-BDB1-PerfectScoreCertifiesMultipartiteGameDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The receiver wins by outputting the string $C(x,y)$ specified by the following identities in $\\mathbb Z_d$.\n\n$$C_1(x,y)=\\sum_{i=1}^{n}x_i,\\qquad C_k(x,y)=y_k-y_1\\quad (2\\le k\\le n).$$\n\nThe encoded state and the average winning probability are\n\n$$\\sigma_{x,y}=\\left(\\bigotimes_{k=1}^n\\mathcal T^{(k)}_{x_k,y_k}\\right)(\\rho),\n\\qquad\n\\mathcal A_{n,d}=\\frac{1}{d^{2n}}\\sum_{x,y\\in(\\mathbb Z_d)^n}\n  \\operatorname{tr}\\!\\left(\\sigma_{x,y}M_{C(x,y)}\\right).$$\n\nFor every choice of parameters, spaces, shared state, local channels and joint POVM above, does $\\mathcal A_{n,d}=1$ force both of the following dimension bounds?\n\n$$\n\\dim\\!\\left(\\bigotimes_{k=1}^n H_k\\right)=\\prod_{k=1}^n a_k\\ge d^n,\n\\qquad\n\\dim\\!\\left(\\bigotimes_{k=1}^n Q_k\\right)=\\prod_{k=1}^n q_k\\ge d^n\\;?\n$$",
+          "title": "Does a perfect score certify the dimensions of the state and measurement in the multipartite game?",
+          "value": "The proposed implication links observed perfect play to the size of both the source space and the receiver's measurement space under the local transmission dimension cap."
+        },
+        "zh": {
+          "statement": "接收者输出由下式确定的串 $C(x,y)$ 即获胜，等式均在 $\\mathbb Z_d$ 中计算。\n\n$$C_1(x,y)=\\sum_{i=1}^{n}x_i,\\qquad C_k(x,y)=y_k-y_1\\quad (2\\le k\\le n).$$\n\n编码后的态与平均获胜概率分别为\n\n$$\\sigma_{x,y}=\\left(\\bigotimes_{k=1}^n\\mathcal T^{(k)}_{x_k,y_k}\\right)(\\rho),\n\\qquad\n\\mathcal A_{n,d}=\\frac{1}{d^{2n}}\\sum_{x,y\\in(\\mathbb Z_d)^n}\n  \\operatorname{tr}\\!\\left(\\sigma_{x,y}M_{C(x,y)}\\right).$$\n\n对上述参数、空间、共享态、局部信道和联合测量的任意选择，满分 $\\mathcal A_{n,d}=1$ 是否迫使以下两个维数下界同时成立？\n\n$$\n\\dim\\!\\left(\\bigotimes_{k=1}^n H_k\\right)=\\prod_{k=1}^n a_k\\ge d^n,\n\\qquad\n\\dim\\!\\left(\\bigotimes_{k=1}^n Q_k\\right)=\\prod_{k=1}^n q_k\\ge d^n\\;?\n$$",
+          "title": "多方游戏的满分能否见证共享态和联合测量的维数？",
+          "value": "这一蕴涵将观测到的满分与两个空间的大小相联系，即局部传输维数受限时的共享态空间和接收者的联合测量空间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Armin Tavakoli",
+          "Alastair A. Abbott",
+          "Marc-Olivier Renou",
+          "Nicolas Gisin",
+          "Nicolas Brunner"
+        ],
+        "locator": "Fourth PDF page, the perfect-score question in the third item of the Conclusion.",
+        "path": "README.md",
+        "prior_credit": "The five authors formulated the game and its dimension-witness question. Their generalized Greenberger–Horne–Zeilinger construction attains a perfect score at the proposed dimensions. Their state discrimination bound in Appendix A gives the measurement dimension bound by selecting one input pair for every winning output.",
+        "revision": "23d89aadc9576b5a2614f99bf4625eb009e6b64d",
+        "sha256": "fd4688e65170d9cc7710e7857537ce3be8787fcc793fe96ddb066b7cee6156b1"
+      },
+      "state": "preparing",
+      "target_digest": "cd00c274449bf3863f21eb3e3a4e710adb0147b981f354d9061db8fa0c7a14a8"
+    }
+  }
 }
